@@ -104,6 +104,38 @@
               "priceCurrency": "KRW"
             }
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "WebApplication",
+            "name": "연말정산 · 월세 세액공제 계산기",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "url": "https://qaswcomzxc497-oss.github.io/zamong-tools/tax/",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "KRW"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "WebApplication",
+            "name": "퇴직금 · 실업급여 계산기",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Web",
+            "url": "https://qaswcomzxc497-oss.github.io/zamong-tools/severance/",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "KRW"
+            }
+          }
         }
       ]
     },
@@ -139,7 +171,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261201">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -156,11 +188,25 @@
 
 <main id="main">
   <div class="wrap">
-    <a class="tool-banner" href="car/">
-      <span class="tool-banner-ico" aria-hidden="true">🚗</span>
-      <span class="tool-banner-txt"><b>새 도구 · 내 차 정비·소모품 체크</b><i>엔진오일·타이어·배터리 교체 시기와 정기검사일 계산</i></span>
-      <span class="tool-banner-go">열기 →</span>
-    </a>
+    <nav class="tool-grid" aria-label="자몽스튜디오 도구 모음">
+      <a class="tool-card" href="tax/">
+        <span class="tool-card-ico" aria-hidden="true">🧾</span>
+        <b>연말정산·월세</b>
+        <i>월세 세액공제 · 카드 소득공제</i>
+        <em>NEW</em>
+      </a>
+      <a class="tool-card" href="severance/">
+        <span class="tool-card-ico" aria-hidden="true">💼</span>
+        <b>퇴직금·실업급여</b>
+        <i>세후 퇴직금 · 구직급여</i>
+        <em>NEW</em>
+      </a>
+      <a class="tool-card" href="car/">
+        <span class="tool-card-ico" aria-hidden="true">🚗</span>
+        <b>내 차 정비</b>
+        <i>소모품 교체 시기 · 정기검사</i>
+      </a>
+    </nav>
   </div>
   <section class="hero wrap">
     <h1>직장인 돈 계산,<br><em>3초</em>면 끝.</h1>
@@ -498,6 +544,8 @@
       <a href="https://ctee.kr/place/autosheetlab/store" target="_blank" rel="noopener noreferrer">크티</a>
       <a href="https://work-money-note.tistory.com" target="_blank" rel="noopener noreferrer">티스토리</a>
       <a href="https://blog.naver.com/army51102" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+      <a href="tax/">연말정산·월세</a>
+      <a href="severance/">퇴직금·실업급여</a>
       <a href="car/">내 차 정비 체크</a>
       <a href="https://www.youtube.com/@chagokcar" target="_blank" rel="noopener noreferrer">유튜브 차곡카</a>
     </p>

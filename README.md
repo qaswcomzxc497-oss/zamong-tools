@@ -1,9 +1,11 @@
 # 자몽스튜디오 도구 모음
 
-직장인 계산기 3종과 차량 정비·소모품 체크 앱을 GitHub Pages로 배포하는 무료 웹 도구 모음입니다.
+직장인 계산기 3종, 연말정산·월세 세액공제 계산기, 퇴직금·실업급여 계산기, 차량 정비·소모품 체크 앱을 GitHub Pages로 배포하는 무료 웹 도구 모음입니다.
 회원가입·설치 없이 동작하는 순수 정적 사이트(HTML/CSS/JS)입니다.
 
 - 배포 주소: https://qaswcomzxc497-oss.github.io/zamong-tools/
+- 연말정산·월세 세액공제: https://qaswcomzxc497-oss.github.io/zamong-tools/tax/
+- 퇴직금·실업급여: https://qaswcomzxc497-oss.github.io/zamong-tools/severance/
 - 차량 정비 체크: https://qaswcomzxc497-oss.github.io/zamong-tools/car/
 - 제작: 자몽스튜디오 (ZAMONG STUDIO)
 
@@ -26,17 +28,40 @@
 ## 구조
 
 ```
-index.html          # 3탭 계산기 (SEO 메타·OpenGraph·JSON-LD 포함)
-assets/style.css    # 모바일 우선 스타일
-assets/app.js       # 계산 로직 + UI. window.ZamongCalc 로 코어 노출
-assets/og.png       # OpenGraph 이미지 1200×630
+index.html            # 3탭 계산기 (SEO 메타·OpenGraph·JSON-LD 포함) + 도구 모음 타일
+tax/index.html        # 연말정산·월세 세액공제 계산기
+tax/app.js            # 공제 로직. window.ZamongTax 로 코어 노출
+severance/index.html  # 퇴직금·실업급여 계산기
+severance/app.js      # 평균임금·퇴직소득세·구직급여. window.ZamongSeverance 로 코어 노출
+assets/style.css      # 모바일 우선 스타일 (모든 페이지 공용)
+assets/app.js         # 계산 로직 + UI. window.ZamongCalc 로 코어 노출
+assets/og.png         # OpenGraph 이미지 1200×630
 assets/favicon.svg
-car/index.html      # 내 차 정비·소모품 체크 앱
+car/index.html        # 내 차 정비·소모품 체크 앱
 car/style.css
-car/app.js          # 소모품 진단 로직 + .ics 내보내기 + localStorage
+car/app.js            # 소모품 진단 로직 + .ics 내보내기 + localStorage
 robots.txt
 sitemap.xml
 ```
+
+## 연말정산·월세 세액공제 (`/tax/`)
+
+총급여·월세·무주택 여부·카드 사용액을 넣으면 예상 절세액을 계산합니다(2026년 귀속 기준).
+
+- 월세 세액공제: 총급여 8,000만 원 이하 무주택 세대주, 연 1,000만 원 한도, 5,500만 원 이하 17% / 초과 15%
+- 카드 소득공제: 총급여 25% 초과분에 신용 15%·체크 30%·전통시장·대중교통 40%, 한도 300만 원(자녀 가산), 추가 한도 별도
+- 절세 효과: 소득공제액 × 추정 한계세율(4대보험 9.72% 반영) × 1.1(지방소득세)
+- 근거: 조세특례제한법 제95조의2·제126조의2, 2026년 12월 1일 확인
+
+## 퇴직금·실업급여 (`/severance/`)
+
+입사일·퇴사일·세전 월급·상여금을 넣으면 퇴직금과 퇴직소득세, 실업급여를 계산합니다(2026년 기준).
+
+- 퇴직금 = 1일 평균임금 × 30 × 재직일수 ÷ 365 (1년 이상, 주 15시간 이상)
+- 평균임금 = 3개월 임금총액 + (연간 상여·연차수당 × 3/12), 나누기 3개월 총일수
+- 퇴직소득세: 근속연수공제 → 환산급여 → 환산급여공제 → 기본세율, 지방소득세 10%
+- 실업급여: 기초일액(상한 113,500원) × 60%, 2026년 상한 68,100원·하한 66,048원(8시간), 소정급여일수 120~270일
+- 근거: 근로자퇴직급여 보장법 제8조, 소득세법 제48조·제55조, 고용보험법 제45·46·50조, 2026년 12월 1일 확인
 
 ## 내 차 정비·소모품 체크 (`/car/`)
 
