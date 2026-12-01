@@ -104,7 +104,7 @@
     var minDaily = UNEMP.minWage * hours * UNEMP.minRate;
     var daily = Math.max(raw60, minDaily);
     var applied = raw60 >= minDaily ? "60%" : "하한액";
-    if (daily > UNEMP.dailyCap) { daily = UNEMP.dailyCap; applied = "상한액"; }
+    if (daily >= UNEMP.dailyCap) { daily = UNEMP.dailyCap; applied = "상한액"; }
     daily = Math.floor(daily);
 
     var band = insured < 1 ? 0 : insured < 3 ? 1 : insured < 5 ? 2 : insured < 10 ? 3 : 4;
@@ -147,6 +147,7 @@
     return Math.round(n).toLocaleString("ko-KR");
   }
   function fmtWon(n) { return fmt(n) + "원"; }
+  function negWon(n) { return n > 0 ? "−" + fmtWon(n) : "0원"; }
   function num(el) {
     if (!el) return 0;
     var v = String(el.value).replace(/[^\d.]/g, "");
@@ -256,12 +257,12 @@
 
     out.sevGross.textContent = fmt(r.sevGross);
     out.pay3.textContent = fmtWon(r.threeMonthPay);
-    out.yrded.textContent = "−" + fmtWon(r.yrDed);
+    out.yrded.textContent = negWon(r.yrDed);
     out.conv.textContent = fmtWon(r.convPay);
-    out.convded.textContent = "−" + fmtWon(r.convDed);
+    out.convded.textContent = negWon(r.convDed);
     out.taxbase.textContent = fmtWon(r.taxBase);
-    out.tax.textContent = "−" + fmtWon(r.tax);
-    out.localtax.textContent = "−" + fmtWon(r.localTax);
+    out.tax.textContent = negWon(r.tax);
+    out.localtax.textContent = negWon(r.localTax);
     out.net.textContent = fmtWon(r.net);
 
     if (!r.eligible) {
@@ -272,7 +273,11 @@
       out.wSev.textContent = "재직일수가 365일 미만이라 퇴직금이 0원으로 계산했습니다. 회사 규정이나 근로계약에 별도 정한 금액이 있으면 다를 수 있습니다.";
     } else {
       var ratio = r.sevGross > 0 ? (r.tax + r.localTax) / r.sevGross * 100 : 0;
-      out.sevBadge.textContent = "세금 " + fmtWon(r.tax + r.localTax) + " · 퇴직금의 " + ratio.toFixed(2) + "%";
+      if (r.tax + r.localTax === 0) {
+        out.sevBadge.textContent = "퇴직소득세 0원 · 공제로 전액 면제";
+      } else {
+        out.sevBadge.textContent = "세금 " + fmtWon(r.tax + r.localTax) + " · 퇴직금의 " + ratio.toFixed(2) + "%";
+      }
       out.sevBadge.className = "r-badge";
       out.sevSub.textContent = "세후 " + fmtWon(r.net) + " · IRP로 받으면 세금이 30% 줄어듭니다";
       out.wSev.hidden = true;
