@@ -263,8 +263,9 @@ a{color:inherit}
 .tool-banner:active{transform:scale(.995)}
 @media (max-width:359px){.tool-banner{padding:12px 13px;gap:9px}.tool-banner-txt b{font-size:13.5px}}
 
-/* tool grid (연말정산 · 퇴직금 · 내 차) */
-.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+/* tool grid (연말정산 · 퇴직금 · 내 차 · 외국인 알바) */
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+@media (min-width:560px){.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tool-card{position:relative;display:flex;flex-direction:column;gap:2px;text-decoration:none;
   background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px 11px 13px;
   box-shadow:0 1px 2px rgba(31,36,48,.04),0 10px 22px -20px rgba(31,36,48,.5);

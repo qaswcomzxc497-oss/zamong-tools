@@ -7,6 +7,7 @@
 - 연말정산·월세 세액공제: https://qaswcomzxc497-oss.github.io/zamong-tools/tax/
 - 퇴직금·실업급여: https://qaswcomzxc497-oss.github.io/zamong-tools/severance/
 - 차량 정비 체크: https://qaswcomzxc497-oss.github.io/zamong-tools/car/
+- 외국인 알바 급여·비자 가이드(EN): https://qaswcomzxc497-oss.github.io/zamong-tools/korea-part-time/
 - 제작: 자몽스튜디오 (ZAMONG STUDIO)
 
 ## 계산기
@@ -40,6 +41,8 @@ assets/favicon.svg
 car/index.html        # 내 차 정비·소모품 체크 앱
 car/style.css
 car/app.js            # 소모품 진단 로직 + .ics 내보내기 + localStorage
+korea-part-time/index.html  # Korea Part-Time Pay & Visa Guide (EN)
+korea-part-time/app.js      # 주휴수당·4대보험/3.3%·퇴직금 계산. window.ZamongPartTime 로 코어 노출
 robots.txt
 sitemap.xml
 ```
@@ -73,6 +76,18 @@ sitemap.xml
 - 입력값은 `localStorage`(`zamong_car_check_v1`)에 저장되며, 초기화 버튼으로 지울 수 있습니다.
 - 쿠팡 파트너스 추천을 넣으려면 `car/app.js`의 `COUPANG_ITEMS` 배열에 `{ name, price, url, tag }`를 추가하면 결과 하단에 자동으로 표시됩니다(비어 있으면 표시되지 않음).
 - 정적 자산을 고친 뒤에는 `car/index.html`의 `?v=` 쿼리를 올려 브라우저 캐시(10분)를 피하세요.
+
+## 외국인 알바 급여·비자 (`/korea-part-time/`)
+
+영어 메인(+ 핵심 한국어 용어 병기) 페이지. 외국인 유학생·근로자가 시급과 주 근무시간만 넣으면 주휴수당·세금·퇴직금을 확인하고, 비자별 알바 가능 여부와 근로계약서 체크리스트를 볼 수 있습니다.
+
+- 급여 계산: 시급 × (주 근무시간 + 주휴시간) × 4.3452주. 주휴시간 = min(주 근무시간 ÷ 5, 8시간), 주 15시간 미만은 0
+- 공제: 4대보험 근로자 부담 2026년 9.72%(연금 4.75·건강 3.595·요양 0.472·고용 0.9) / 2027년 9.97%(연금 5%), 3.3%(소득세 3%+지방 0.3%), 또는 공제 없음
+- 퇴직금: 1일 평균임금 × 30 × 재직일수 ÷ 365 (주 15시간 이상·1년 이상)
+- 비자: D-2(주 25·30시간, 인증대학 +5, 한국어 미충족 10·15), D-4-1(6개월 후 20시간), F-4(단순노무 29개 직종 제한), F-6(제한 없음), E-9(허가 사업장만), H-2(2026-02-12부터 신규 발급 중단·F-4 통합)
+- 2026년 최저임금 10,320원(월 2,156,880원), 2027년 10,700원(월 2,236,300원) — 2026-08-05 고시
+- 근거: 최저임금법·고용노동부고시, 근로기준법 제18·55조 및 시행령 별표 2, 근로자퇴직급여보장법 제4·8조, 출입국관리법 시행령 제23조·별표 1의2, 2026년 12월 3일 확인
+- 계약서 체크 5항목 체크 상태는 `localStorage`(`zamong-parttime-chk-*`)에만 저장
 
 ## 상품·채널 연결
 
