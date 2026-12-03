@@ -124,7 +124,7 @@
   function render() {
     var r = calc(state);
 
-    el("r-net").textContent = wonShort(r.net);
+    el("r-net").textContent = Math.round(r.net).toLocaleString("en-US");
     el("r-sub").textContent = "Gross " + wonShort(r.gross) + " · weekly holiday " + wonShort(r.holidayPay) + " included";
     el("r-holiday").textContent = wonShort(r.holidayPay);
     el("r-phours").textContent = r.totalHours + " h";
@@ -136,6 +136,23 @@
     el("c-ins").textContent = won(-r.insurance);
     el("c-tax").textContent = state.tax === "employee" ? "0원 (연말정산)" : won(-r.tax);
     el("c-net").textContent = won(r.net);
+
+    /* 공제 행: 모드에 따라 보여줄 행을 정한다 */
+    var rowIns = el("row-ins");
+    var rowTax = el("row-tax");
+    if (state.tax === "employee") {
+      rowIns.hidden = false;
+      rowTax.hidden = false;
+      el("l-deduct").textContent = r.insLabel;
+      el("l-tax").textContent = "Income tax (근로소득세)";
+    } else if (state.tax === "p33") {
+      rowIns.hidden = true;
+      rowTax.hidden = false;
+      el("l-tax").textContent = "3.3% tax (소득세 3% + 지방 0.3%)";
+    } else {
+      rowIns.hidden = true;
+      rowTax.hidden = true;
+    }
 
     el("y-gross").textContent = won(r.gross * 12);
     el("y-net").textContent = won(r.net * 12);
@@ -156,9 +173,6 @@
       badge.className = "r-badge";
       badge.textContent = "Includes 주휴수당 · severance builds from month 1";
     }
-
-    el("l-deduct").textContent = r.insLabel;
-    el("l-tax").textContent = state.tax === "employee" ? "Income tax (근로소득세)" : (state.tax === "p33" ? "Income tax (3.3%)" : "Income tax");
 
     /* 경고 */
     var w = el("w-pay");
